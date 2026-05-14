@@ -1,0 +1,26 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h1>Live Chat</h1>
+    <span class="status" [class.connected]="isConnected">
+      {{ isConnected ? 'Connected' : 'Disconnected' }}
+    </span>
+  </div>
+
+  <div class="join-section" *ngIf="!isConnected">
+    <input [(ngModel)]="username" placeholder="Enter your name" />
+    <input [(ngModel)]="room" placeholder="Enter room name" />
+    <button (click)="joinChat()">Join Chat</button>
+  </div>
+
+  <div class="messages" *ngIf="isConnected" #messageContainer>
+    <div *ngFor="let msg of messages" class="message" [class.system]="msg.user === 'System'">
+      <span class="msg-user">{{ msg.user }}</span>
+      <span class="msg-text">{{ msg.text }}</span>
+    </div>
+  </div>
+
+  <div class="input-section" *ngIf="isConnected">
+    <input [(ngModel)]="newMessage" placeholder="Type a message..." (keyup.enter)="sendMessage()" />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>
